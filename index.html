@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Division 2 — Y8S2 Talent Balancing Infographic</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;600;700&display=swap');
+
+  :root {
+    --orange:    #E8681A;
+    --orange-lt: #F5893E;
+    --amber:     #F5A623;
+    --red:       #C0392B;
+    --blue:      #2980B9;
+    --teal:      #1ABC9C;
+    --bg-dark:   #0A0D0F;
+    --bg-panel:  #111518;
+    --bg-card:   #161B1F;
+    --bg-row:    #1C2228;
+    --border:    #2A3540;
+    --border-hl: #3D5060;
+    --text:      #D0D8DF;
+    --text-dim:  #6A7F8E;
+    --text-head: #E8EDF0;
+    --green:     #27AE60;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg-dark);
+    color: var(--text);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    min-height: 100vh;
+  }
+
+  /* ── SCAN-LINE OVERLAY ───────────────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.15) 2px,
+      rgba(0,0,0,0.15) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── CORNER DECORATIONS ──────────────────────────────────── */
+  .corner { position: absolute; width: 20px; height: 20px; }
+  .corner-tl { top: 0; left: 0; border-top: 2px solid var(--orange); border-left: 2px solid var(--orange); }
+  .corner-tr { top: 0; right: 0; border-top: 2px solid var(--orange); border-right: 2px solid var(--orange); }
+  .corner-bl { bottom: 0; left: 0; border-bottom: 2px solid var(--orange); border-left: 2px solid var(--orange); }
+  .corner-br { bottom: 0; right: 0; border-bottom: 2px solid var(--orange); border-right: 2px solid var(--orange); }
+
+  /* ── WRAPPER ─────────────────────────────────────────────── */
+  .page {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+
+  /* ── MASTHEAD ────────────────────────────────────────────── */
+  .masthead {
+    position: relative;
+    background: linear-gradient(135deg, #0D1419 0%, #111E26 60%, #0A1016 100%);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--orange);
+    padding: 28px 32px 20px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .masthead::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(232,104,26,0.08) 0%, transparent 70%);
+  }
+
+  .masthead-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .masthead-left { flex: 1; }
+
+  .eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--orange);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .title-main {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--text-head);
+    line-height: 1;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .title-main span { color: var(--orange); }
+
+  .title-sub {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--text-dim);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .stat-pills {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .pill {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--orange);
+    padding: 8px 16px;
+    text-align: center;
+  }
+
+  .pill-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 28px;
+    color: var(--orange);
+    font-weight: 700;
+    display: block;
+  }
+
+  .pill-label {
+    font-size: 10px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+  }
+
+  .masthead-badge {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-right: 3px solid var(--orange);
+    padding: 16px 20px;
+    text-align: right;
+    min-width: 200px;
+  }
+
+  .badge-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .badge-val {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--amber);
+    display: block;
+  }
+
+  /* ── TABS ────────────────────────────────────────────────── */
+  .tab-bar {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .tab {
+    padding: 10px 24px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-bottom: none;
+    background: transparent;
+    transition: all 0.2s;
+    position: relative;
+    bottom: -2px;
+  }
+
+  .tab:hover { color: var(--text); background: var(--bg-card); }
+
+  .tab.active {
+    color: var(--orange);
+    background: var(--bg-panel);
+    border-color: var(--border);
+    border-bottom-color: var(--bg-panel);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ── SEARCH BAR ──────────────────────────────────────────── */
+  .controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+
+  .search-input {
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--orange);
+    color: var(--text);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    padding: 9px 14px 9px 36px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input:focus { border-color: var(--orange); }
+  .search-input::placeholder { color: var(--text-dim); }
+
+  .filter-select {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    padding: 9px 14px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* ── TABLE ───────────────────────────────────────────────── */
+  .talent-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+  }
+
+  .talent-table thead th {
+    background: linear-gradient(180deg, #1A2530 0%, #141E28 100%);
+    border-bottom: 2px solid var(--orange);
+    border-right: 1px solid var(--border);
+    padding: 10px 14px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .talent-table thead th.col-pvp {
+    color: var(--orange);
+    border-bottom-color: var(--orange);
+    background: linear-gradient(180deg, #1F1A14 0%, #16120E 100%);
+  }
+
+  .talent-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  .talent-table tbody tr:nth-child(even) { background: var(--bg-row); }
+  .talent-table tbody tr:hover { background: #1E2D3A; }
+  .talent-table tbody tr.hidden { display: none; }
+
+  .talent-table tbody td {
+    padding: 10px 14px;
+    border-right: 1px solid var(--border);
+    vertical-align: top;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .talent-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-head);
+    white-space: nowrap;
+  }
+
+  .talent-type {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    margin-top: 4px;
+    border: 1px solid;
+  }
+
+  .type-weapon { color: #5DADE2; border-color: #2E86C1; background: rgba(41,128,185,0.1); }
+  .type-chest  { color: #58D68D; border-color: #27AE60; background: rgba(39,174,96,0.1); }
+  .type-back   { color: #F0B27A; border-color: #E67E22; background: rgba(230,126,34,0.1); }
+
+  .req-tag {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--amber);
+    letter-spacing: 0.5px;
+    margin-top: 6px;
+  }
+
+  .pve-normal { color: var(--text); }
+  .pve-perfect { color: #90CAF9; font-size: 11px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .pve-perfect::before { content: '℗ Perfect: '; color: #5DADE2; font-family: 'Share Tech Mono', monospace; font-size: 9px; }
+
+  .pvp-cell { background: rgba(232,104,26,0.03); }
+  .pvp-text { color: var(--orange-lt); }
+  .pvp-nochange { color: var(--text-dim); font-style: italic; font-size: 11px; }
+  .pvp-buff  { color: var(--teal); }
+  .pvp-nerf  { color: #E57373; }
+
+  .change-badge {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    padding: 1px 5px;
+    margin-bottom: 4px;
+    border: 1px solid;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .badge-nerf    { color: #E57373; border-color: #C62828; background: rgba(198,40,40,0.12); }
+  .badge-buff    { color: var(--teal); border-color: var(--teal); background: rgba(26,188,156,0.12); }
+  .badge-neutral { color: var(--text-dim); border-color: var(--border); background: rgba(255,255,255,0.04); }
+
+  /* ── SECTION HEADER ──────────────────────────────────────── */
+  .section-hdr {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .section-hdr-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--orange) 0%, transparent 100%);
+  }
+
+  .section-hdr-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--orange);
+    white-space: nowrap;
+  }
+
+  /* ── SUMMARY CARDS ───────────────────────────────────────── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .summary-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--orange);
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .summary-card::before {
+    content: '';
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, rgba(232,104,26,0.05) 0%, transparent 70%);
+  }
+
+  .card-icon { font-size: 24px; margin-bottom: 8px; }
+  .card-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-head);
+    margin-bottom: 6px;
+  }
+
+  .card-stat {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 32px;
+    color: var(--orange);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .card-desc {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────────────── */
+  .footer {
+    margin-top: 20px;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--text-dim);
+    background: var(--bg-panel);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .footer-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .footer-val {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* ── SCROLLBAR ───────────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--border-hl); border-radius: 0; }
+
+  /* ── BLINKING CURSOR ─────────────────────────────────────── */
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+  .cursor { display: inline-block; width: 8px; height: 14px; background: var(--orange); vertical-align: middle; animation: blink 1s step-end infinite; }
+
+  /* ── STATUS INDICATOR ────────────────────────────────────── */
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulse 2s ease-in-out infinite; margin-right: 6px; }
+
+  /* ── RESPONSIVE ──────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .title-main { font-size: 28px; }
+    .masthead-badge { display: none; }
+    .talent-table { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <div class="masthead-top">
+      <div class="masthead-left">
+        <div class="eyebrow">// SHD NETWORK — CLASSIFIED INTEL // YEAR 8 SEASON 2</div>
+        <div class="title-main">THE DIVISION <span>2</span></div>
+        <div class="title-sub">Y8S2 PvP Talent Balancing Reference</div>
+        <div class="stat-pills">
+          <div class="pill">
+            <span class="pill-num">101</span>
+            <span class="pill-label">Total Talents</span>
+          </div>
+          <div class="pill">
+            <span class="pill-num">54</span>
+            <span class="pill-label">Weapon</span>
+          </div>
+          <div class="pill">
+            <span class="pill-num">26</span>
+            <span class="pill-label">Chest</span>
+          </div>
+          <div class="pill">
+            <span class="pill-num">21</span>
+            <span class="pill-label">Backpack</span>
+          </div>
+        </div>
+      </div>
+      <div class="masthead-badge">
+        <span class="badge-label">Classification</span>
+        <span class="badge-val">SHD TACTICAL</span>
+        <span class="badge-label" style="margin-top:10px">Season</span>
+        <span class="badge-val">Year 8 · S2</span>
+        <span class="badge-label" style="margin-top:10px">Status</span>
+        <span class="badge-val"><span class="status-dot"></span>PTS ACTIVE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="card-icon">🔫</div>
+      <div class="card-title">Weapon Talents</div>
+      <div class="card-stat">54</div>
+      <div class="card-desc">Talents found on standard weapons including Normal and Perfect variants. Requirements range from "Any weapon" to specific classes like Rifles, LMGs, SMGs, and Shotguns.</div>
+    </div>
+    <div class="summary-card">
+      <div class="card-icon">🛡️</div>
+      <div class="card-title">Chest Talents</div>
+      <div class="card-stat">26</div>
+      <div class="card-desc">Equipped on chest armor. Focus on damage amplification, bonus armor mechanics, skill synergies, and specialist combat support like Glass Cannon, Headhunter, and Unbreakable.</div>
+    </div>
+    <div class="summary-card">
+      <div class="card-icon">🎒</div>
+      <div class="card-title">Backpack Talents</div>
+      <div class="card-stat">21</div>
+      <div class="card-desc">Equipped on backpacks. Emphasize survival mechanics, skill uptime, cooldown reduction, and sustained damage boosts like Vigilance, Wicked, and Unstoppable Force.</div>
+    </div>
+    <div class="summary-card" style="border-top-color: var(--orange);">
+      <div class="card-icon">⚖️</div>
+      <div class="card-title">PvP Philosophy</div>
+      <div class="card-stat" style="font-size:18px; line-height:1.3; color: var(--orange-lt);">Reduce Burst<br>Reward Skill</div>
+      <div class="card-desc">Y8S2 nerfs high-burst outliers (Headhunter, Glass Cannon, Unbreakable) while preserving class identities. PvP values are separate from PvE — no impact to PvE gameplay.</div>
+    </div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input class="search-input" type="text" id="searchInput" placeholder="SEARCH TALENTS..." oninput="filterTable()">
+    </div>
+    <select class="filter-select" id="typeFilter" onchange="filterTable()">
+      <option value="">ALL TYPES</option>
+      <option value="Weapon Talent">WEAPON</option>
+      <option value="Chest Talent">CHEST</option>
+      <option value="Backpack Talent">BACKPACK</option>
+    </select>
+    <select class="filter-select" id="changeFilter" onchange="filterTable()">
+      <option value="">ALL CHANGES</option>
+      <option value="nerf">NERFS ONLY</option>
+      <option value="buff">BUFFS ONLY</option>
+      <option value="nochange">NO CHANGE</option>
+    </select>
+  </div>
+
+  <!-- TABS -->
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('all', this)">All Talents</button>
+    <button class="tab" onclick="showTab('weapon', this)">Weapon</button>
+    <button class="tab" onclick="showTab('chest', this)">Chest</button>
+    <button class="tab" onclick="showTab('backpack', this)">Backpack</button>
+  </div>
+
+  <!-- MAIN TABLE -->
+  <table class="talent-table" id="mainTable">
+    <thead>
+      <tr>
+        <th style="width:160px">Talent</th>
+        <th style="width:110px">Type / Req</th>
+        <th>PvE — Live Values</th>
+        <th class="col-pvp" style="width:32%">⚡ PvP — Y8S2 Proposed</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+    </tbody>
+  </table>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <span class="footer-label">Data Source: </span>
+      <span class="footer-val">Ubisoft Y8S2 PTS PvP Balancing List (Florin Musuroi, 2026-05-21) · The Division 2 Fandom Wiki</span>
+    </div>
+    <div>
+      <span class="footer-label">Note: </span>
+      <span class="footer-val">PvP values apply only in PvP environments. PvE gameplay is unaffected.</span>
+    </div>
+    <div style="text-align:right; white-space:nowrap;">
+      <span class="footer-label">Generated: </span>
+      <span class="footer-val">May 2026</span>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────
+const talents = [
+  // WEAPON TALENTS
+  { name:"Allegro",          type:"Weapon Talent", req:"Any weapon",
+    pveN:"12% Fire Rate", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Boomerang",        type:"Weapon Talent", req:"Rifle",
+    pveN:"Critical hits have a 50% chance to return the bullet to the magazine. If a bullet is returned, the next shot has +40% increased damage.",
+    pveP:"75% chance; +50% damage on returned shot.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Breadbasket",      type:"Weapon Talent", req:"Any weapon",
+    pveN:"Landing body shots adds a stack of bonus +55% headshot damage to the next headshot for 10s. Max stack is 3.",
+    pveP:"+70% headshot damage. Max stack is 2.",
+    pvp:"Bonus headshot damage reduced to +25% (℗ +35%). Max stack increased to 4 (℗ 3).", change:"nerf" },
+  { name:"Close & Personal", type:"Weapon Talent", req:"All weapons",
+    pveN:"Killing a target within 7m grants +30% weapon damage for 10s.",
+    pveP:"+38% weapon damage.",
+    pvp:"Range tightened to 5m. Damage reduced to +25% (℗ +30%). Duration extended to 15s.", change:"nerf" },
+  { name:"Determined",       type:"Weapon Talent", req:"Rifles · MRs · Pistols",
+    pveN:"After killing an enemy with a headshot the next shot landed on any enemy will be a guaranteed headshot.",
+    pveP:"Guaranteed critical headshot. Will not re-trigger on kill while active.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Eyeless",          type:"Weapon Talent", req:"Any weapon",
+    pveN:"Deal +20% weapon damage to blinded enemies. After 4 kills, applies blind to the next enemy you hit.",
+    pveP:"Deal +25% weapon damage to blinded enemies. After 3 kills, applies blind.",
+    pvp:"Damage reduced to 18% (℗ 22%). Application trigger unchanged at 4 kills.", change:"nerf" },
+  { name:"Fast Hands",       type:"Weapon Talent", req:"Any weapon",
+    pveN:"Critical hits add a stack of 4% reload speed bonus. Max stack is 40.",
+    pveP:"8% per stack. Max stack 40.",
+    pvp:"Stack value reduced to 3% (℗ 5%). Max stack reduced to 25.", change:"nerf" },
+  { name:"Finisher",         type:"Weapon Talent", req:"Pistol",
+    pveN:"Swapping from this weapon within 10s of killing an enemy grants 30% critical hit chance and 30% critical hit damage for 15s.",
+    pveP:"40% crit chance / 50% crit damage.",
+    pvp:"Swap window reduced to 2s. Reduced to 30% (℗ 35%) crit chance/damage for 10s.", change:"nerf" },
+  { name:"First Blood",      type:"Weapon Talent", req:"MR (8x+ scope required)",
+    pveN:"If scoped, your first shot fired from out of combat or after fully reloading from empty deals headshot damage to any part of the body hit.",
+    pveP:"First two shots deal headshot damage.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Flatline",         type:"Weapon Talent", req:"Any weapon",
+    pveN:"Amplifies weapon damage by 15% to pulsed enemies. After 4 kills, applies pulse to the next enemy you hit.",
+    pveP:"20% damage. After 3 kills applies pulse.",
+    pvp:"Damage reduced to 12% (℗ 16%). Pulse application trigger preserved.", change:"nerf" },
+  { name:"Frenzy",           type:"Weapon Talent", req:"LMGs",
+    pveN:"For every 10 bullets in magazine capacity, gain +3% rate of fire and +3% weapon damage for 5s when reloading from empty.",
+    pveP:"Every 8 bullets.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Future Perfect",   type:"Weapon Talent", req:"Any weapon",
+    pveN:"Weapon kills grant +1 skill tier for 15s. Stacks up to 3 times. Weapon kills at tier 6 grant overcharge for 15s. Cooldown: 90s.",
+    pveP:"+1 skill tier for 19s. Stacks up to 3 times.",
+    pvp:"+1 skill tier for 10s (℗ 15s). Max stacks reduced to 2 (℗ 3). Overcharge has no functionality in PvP.", change:"nerf" },
+  { name:"Ignited",          type:"Weapon Talent", req:"Any weapon",
+    pveN:"Deal +20% weapon damage to burning enemies. After 4 kills, applies burning to the next enemy you hit.",
+    pveP:"25% damage. After 3 kills applies burn.",
+    pvp:"Damage reduced to 16% (℗ 20%). Application trigger unchanged.", change:"nerf" },
+  { name:"Immobilize",       type:"Weapon Talent", req:"Any weapon",
+    pveN:"Amplifies weapon damage by 20% to ensnared enemies. After 4 kills applies Ensnare to the next enemy you hit.",
+    pveP:"25% damage. After 3 kills.",
+    pvp:"Damage reduced to 14% (℗ 18%). Application trigger unchanged at 4 kills.", change:"nerf" },
+  { name:"In Sync",          type:"Weapon Talent", req:"Any weapon",
+    pveN:"Hitting an enemy grants +15% skill damage for 5s. Using/damaging with a skill grants +15% weapon damage for 5s. Doubled while both buffs active.",
+    pveP:"+20% to both. Doubled while both active.",
+    pvp:"Both buffs reduced to +10% (℗ +15%). Duration slightly extended to 6s.", change:"nerf" },
+  { name:"Jazz Hands",       type:"Weapon Talent", req:"Any weapon",
+    pveN:"30% Reload speed", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Killer",           type:"Weapon Talent", req:"Any weapon",
+    pveN:"Killing an enemy with a critical hit grants +40% critical hit damage for 10s.",
+    pveP:"+50% critical hit damage.",
+    pvp:"Damage reduced to +45% (℗ +60%).", change:"nerf" },
+  { name:"Lucky Shot",       type:"Weapon Talent", req:"MRs · Pistols · Rifles",
+    pveN:"Magazine capacity increased by 20%. Missed shots from cover have a 100% chance to return to the magazine.",
+    pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Measured",         type:"Weapon Talent", req:"ARs · LMGs · SMGs",
+    pveN:"Top half of magazine: +20% RoF and -30% weapon damage. Bottom half: -20% RoF and +30% weapon damage.",
+    pveP:"",
+    pvp:"Bottom half weapon damage bonus reduced to +20%.", change:"nerf" },
+  { name:"Naked",            type:"Weapon Talent", req:"Marksman Rifle",
+    pveN:"Whenever your armor is depleted, gain 50% Headshot damage for 5s.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Near Sighted",     type:"Weapon Talent", req:"Assault Rifles",
+    pveN:"Receive +80% stability at the cost of -35% optimal range.",
+    pveP:"+100% stability.",
+    pvp:"Stability bonus removed outside PvP range. Additional -15% weapon damage applied.", change:"nerf" },
+  { name:"On Empty",         type:"Weapon Talent", req:"Assault Rifles",
+    pveN:"Reloading from empty grants +30% weapon handling for 10s.",
+    pveP:"+40% weapon handling.",
+    pvp:"Handling bonus reduced to +15% (℗ +20%).", change:"nerf" },
+  { name:"Optimist",         type:"Weapon Talent", req:"Any weapon",
+    pveN:"Weapon Damage is increased by 3% for every 10% of ammo missing from the magazine.",
+    pveP:"4% per 10% missing.",
+    pvp:"Bonus per 10% reduced to 2.5% (℗ 3.5%).", change:"nerf" },
+  { name:"Outsider",         type:"Weapon Talent", req:"SMGs",
+    pveN:"After killing an enemy, gain 100% optimal range and +100% accuracy for 10s.",
+    pveP:"150% optimal range and 150% accuracy.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Overflowing",      type:"Weapon Talent", req:"Assault Rifles",
+    pveN:"Every 3 reloads from empty increases your base magazine size by 100%.",
+    pveP:"",
+    pvp:"Magazine bonus reduced to 50%.", change:"nerf" },
+  { name:"Overwhelm",        type:"Weapon Talent", req:"LMGs",
+    pveN:"Suppressing an enemy (not currently suppressed) grants +10% weapon damage for 12s. Max stack is 4.",
+    pveP:"+12% weapon damage.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Perpetuation",     type:"Weapon Talent", req:"Any weapon",
+    pveN:"Headshots grant +50% status effect damage and duration to the next status effect you apply. Cooldown: 20s.",
+    pveP:"Cooldown: 15s.",
+    pvp:"Bonus reduced to +25% (℗ +35%). Cooldown remains 20s.", change:"nerf" },
+  { name:"Preservation",     type:"Weapon Talent", req:"Any weapon",
+    pveN:"Killing an enemy repairs 10% armor over 5s. Headshot kills improve repair by an additional 10%.",
+    pveP:"12% armor repair (+12% on headshot kills).",
+    pvp:"Repair reduced to 4% (℗ 5%). Headshot bonus also reduced to 4% (℗ 5%).", change:"nerf" },
+  { name:"Pressure Point",   type:"Weapon Talent", req:"Any weapon",
+    pveN:"Hitting an enemy in the legs reduces their movement speed by 25% for 5s.",
+    pveP:"-30% movement speed.",
+    pvp:"Slow reduced to -20% (℗ -25%).", change:"nerf" },
+  { name:"Pummel",           type:"Weapon Talent", req:"Shotgun",
+    pveN:"3 consecutive kills refills the magazine and grants +40% weapon damage for 10s.",
+    pveP:"2 consecutive kills.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Pumped Up",        type:"Weapon Talent", req:"Shotgun",
+    pveN:"Reloading grants +1% weapon damage for 10s. Stacks up to 25 times.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Ranger",           type:"Weapon Talent", req:"Any weapon",
+    pveN:"Amplifies weapon damage by 2% for every 5m away from target.",
+    pveP:"2% per 4m.",
+    pvp:"Bonus reduced to 1.5% (℗ 2%) per 5m.", change:"nerf" },
+  { name:"Reformation",      type:"Weapon Talent", req:"Any weapon",
+    pveN:"Headshots grant +30% skill repair for 15s.",
+    pveP:"+40% skill repair.",
+    pvp:"Reduced to +20% (℗ +28%) skill repair for 15s.", change:"nerf" },
+  { name:"Rifleman",         type:"Weapon Talent", req:"Rifles",
+    pveN:"Landing headshots adds a stack of bonus +10% weapon damage for 5s. Max stack is 5. Additional headshots refresh the duration.",
+    pveP:"+12% per stack.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Sadist",           type:"Weapon Talent", req:"Any weapon",
+    pveN:"Deal +20% weapon damage to bleeding enemies. After 4 kills, applies bleed to the next enemy you hit.",
+    pveP:"+25% damage.",
+    pvp:"Damage reduced to +14% (℗ +18%). Application trigger unchanged.", change:"nerf" },
+  { name:"Salvage",          type:"Weapon Talent", req:"Pistols",
+    pveN:"Killing a target has a 70% chance to refill the magazine.",
+    pveP:"85% chance.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Sledgehammer",     type:"Weapon Talent", req:"Any weapon",
+    pveN:"Dealing damage with a grenade applies a mark. Marked targets take 30% more damage to armor and have -20% movement speed. Mark disappears after 10s.",
+    pveP:"+40% armor damage; -30% movement speed.",
+    pvp:"Armor damage reduced to 18% (℗ 22%). Movement penalty reduced to -15% (℗ -20%).", change:"nerf" },
+  { name:"Soft Spot",        type:"Weapon Talent", req:"Marksman Rifles",
+    pveN:"Shots that hit within 2 inches of a previously hit location deal 15% increased weapon damage.",
+    pveP:"20% increased damage.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Spike",            type:"Weapon Talent", req:"Any weapon",
+    pveN:"Headshots grant +20% skill damage for 15s.",
+    pveP:"+25% skill damage.",
+    pvp:"Reduced to +14% (℗ +18%) skill damage for 15s.", change:"nerf" },
+  { name:"Steady Handed",    type:"Weapon Talent", req:"Any weapon",
+    pveN:"Hits grant a stack of +1% Accuracy and Stability. At 100 stacks, consumes them to refill the magazine.", pveP:"",
+    pvp:"Stack threshold to refill reduced to 60 stacks.", change:"buff" },
+  { name:"Strained",         type:"Weapon Talent", req:"Any weapon",
+    pveN:"Gain +10% critical hit damage for every 0.5s you are firing. Stacks up to 5 times.",
+    pveP:"Stacks up to 8 times.",
+    pvp:"Per-stack bonus reduced to +6% (℗ +8%). Max stacks unchanged at 5.", change:"nerf" },
+  { name:"Streamline",       type:"Weapon Talent", req:"Any weapon",
+    pveN:"Increase Weapon Damage by 42% when no Skills are Deployed or on Cooldown.",
+    pveP:"+47% weapon damage.",
+    pvp:"Bonus reduced to 24% (℗ 28%).", change:"nerf" },
+  { name:"Thunder Strike",   type:"Weapon Talent", req:"Any weapon",
+    pveN:"Every bullet you fire that hits has a 10% chance to apply shock to the target.",
+    pveP:"15% chance.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Unhinged",         type:"Weapon Talent", req:"LMGs",
+    pveN:"Grants +18% weapon damage at the cost of -25% Stability and -25% Accuracy.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Unwavering",       type:"Weapon Talent", req:"SMGs",
+    pveN:"Swapping to this weapon grants +300% weapon handling for 5s. Kills refresh buff. Swapping away disables buff for 5s.",
+    pveP:"+400% weapon handling.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Versatile",        type:"Weapon Talent", req:"Any weapon",
+    pveN:"Amplifies total weapon damage for 10s when swapping between different primary/secondary weapon types: 35% within 15m (Shotguns/SMGs), 35% beyond 25m (Rifles/MRs), 10% 15-25m (LMGs/ARs). Max once per 5s per weapon type.", pveP:"",
+    pvp:"Buff duration reduced from 10s to 6s.", change:"nerf" },
+  { name:"Vigilance",        type:"Weapon Talent", req:"Any weapon",
+    pveN:"Increases total weapon damage by 25%. Taking damage disables this buff for 4s.",
+    pveP:"Buff disabled for only 3s.",
+    pvp:"Weapon damage bonus reduced to 18%. Disable durations preserved.", change:"nerf" },
+  { name:"Vindictive",       type:"Weapon Talent", req:"Any weapon",
+    pveN:"Killing an enemy with a status effect applied grants you and allies within 15m 15% critical hit chance and 15% critical hit damage for 20s.",
+    pveP:"18% crit chance and crit damage.",
+    pvp:"Reduced to +10% (℗ +12%) crit chance and damage for 20s.", change:"nerf" },
+  { name:"Wicked",           type:"Weapon Talent", req:"Any weapon",
+    pveN:"Applying a status effect increases total weapon damage by 18% for 20s.",
+    pveP:"",
+    pvp:"Damage bonus reduced to 12% for 20s.", change:"nerf" },
+  { name:"Back and Forth",   type:"Weapon Talent", req:"Any weapon",
+    pveN:"Switching between primary and secondary weapon grants +10% weapon damage for 3s each swap.",
+    pveP:"+15% weapon damage for 4s.",
+    pvp:"Reduced to +8% (℗ +12%) for 3s.", change:"nerf" },
+  { name:"Precision Strike",  type:"Weapon Talent", req:"Rifles · MRs",
+    pveN:"Killing enemies farther than 20m builds up stacks. Max stack is 3.",
+    pveP:"Max stack is 2.",
+    pvp:"Minimum range increased to 25m. Max stack unchanged at 3.", change:"nerf" },
+  { name:"Stabilize",        type:"Weapon Talent", req:"Any weapon",
+    pveN:"Gain +5% weapon damage per core weapon attribute.",
+    pveP:"+7% weapon damage per core attribute.",
+    pvp:"Reduced to +3% (℗ +4%) per core weapon attribute.", change:"nerf" },
+  { name:"Overwatch",        type:"Weapon Talent", req:"Any weapon",
+    pveN:"After staying in cover for 10s, increases you and allies' total weapon and skill damage by 12% as long as you remain in cover.",
+    pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+
+  // CHEST TALENTS
+  { name:"Braced",           type:"Chest Talent", req:"",
+    pveN:"While in cover, weapon handling is increased by +45%.",
+    pveP:"+50% weapon handling.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Efficient",        type:"Chest Talent", req:"",
+    pveN:"Using an armor kit has a 50% chance to not consume the armor kit. Specialization armor kit bonuses increased by 100%.",
+    pveP:"75% chance.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Empathic Resolve", type:"Chest Talent", req:"",
+    pveN:"Repairing an ally increases their total weapon and skill damage by 3-15% for 20s (1-7% if self). Scales with skill tier.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Entrench",         type:"Chest Talent", req:"",
+    pveN:"If below 30% armor, headshots from cover repair 20% of your armor. Cooldown: 20s.", pveP:"",
+    pvp:"Armor repair reduced to 8%. Cooldown preserved at 20s.", change:"nerf" },
+  { name:"Explosive Delivery",type:"Chest Talent", req:"",
+    pveN:"Whenever you throw a skill, 1.5s after landing it creates an explosion damaging enemies within 5m. Damage scales with skill tier (25–100% of a concussion grenade). At most once per skill.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Focus",            type:"Chest Talent", req:"8x+ scope required",
+    pveN:"Increases total weapon damage by 5% every second you are aiming while scoped 8x or higher, up to 50%.",
+    pveP:"6% per second.",
+    pvp:"Rate reduced to 3% (℗ 4%) per second. Cap reduced to 30%.", change:"nerf" },
+  { name:"Glass Cannon",     type:"Chest Talent", req:"",
+    pveN:"All damage you deal is amplified by 25%. All damage you take is amplified by 50%.", pveP:"",
+    pvp:"Damage dealt amplification reduced to 15%. Incoming damage penalty unchanged at 50%.", change:"nerf" },
+  { name:"Gunslinger",       type:"Chest Talent", req:"",
+    pveN:"Weapon swapping increases total weapon damage by 20% for 5s. Buff is lost for 5s if you weapon swap while active.", pveP:"",
+    pvp:"Damage bonus reduced to 14% for 5s.", change:"nerf" },
+  { name:"Headhunter",       type:"Chest Talent", req:"",
+    pveN:"After killing an enemy with a headshot, your next weapon hit within 30s deals an additional 125% of that killing blow's damage. Damage capped at 800% (1250% if headshot damage > 150%).", pveP:"",
+    pvp:"Window reduced to 8s. Bonus damage reduced to 25% (℗ 30%) of the killing blow.", change:"nerf" },
+  { name:"Intimidate",       type:"Chest Talent", req:"",
+    pveN:"While you have bonus armor, amplifies total weapon damage by 35% to enemies within 10m.", pveP:"",
+    pvp:"Amplification reduced to 20% within 10m.", change:"nerf" },
+  { name:"Kinetic Momentum", type:"Chest Talent", req:"",
+    pveN:"When in combat, each active skill generates a stack while active or not on cooldown. Stacks increase total skill damage by 1% and total skill repair by 2%. Up to 15 stacks per skill. Lost when on cooldown.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Mad Bomber",       type:"Chest Talent", req:"",
+    pveN:"Grenade Radius increased by 50%. Grenades that kill an enemy are refunded. Grenades can be cooked. Gain +15% bonus armor while aiming grenades.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Obliterate",       type:"Chest Talent", req:"",
+    pveN:"Critical hits increase total weapon damage by 1% for 5s. Stacks up to 25 times.", pveP:"",
+    pvp:"Per-stack damage reduced to 0.75%.", change:"nerf" },
+  { name:"Overwatch",        type:"Chest Talent", req:"",
+    pveN:"After staying in cover for 10s, increases you and allies' total weapon and skill damage by 12% as long as you remain in cover or cover-to-cover move.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Protected Reload", type:"Chest Talent", req:"",
+    pveN:"Grants +20% bonus armor while reloading. Grants 0-18% of your armor as bonus armor to all other allies when reloading, based on Armor core attributes.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Reassigned",       type:"Chest Talent", req:"",
+    pveN:"Killing an enemy adds 1 round of a random special ammo into your sidearm. Cooldown: 15s.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Skilled",          type:"Chest Talent", req:"",
+    pveN:"Skill kills have a 25% chance to reset skill cooldowns.",
+    pveP:"30% chance.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Spark",            type:"Chest Talent", req:"",
+    pveN:"Damaging enemies with a skill increases total weapon damage by 15% for 15s.", pveP:"",
+    pvp:"Bonus reduced to 14% (℗ 18%). Duration reduced to 8s (℗ 12s).", change:"nerf" },
+  { name:"Spotter",          type:"Chest Talent", req:"",
+    pveN:"Amplifies total weapon and skill damage by 15% to pulsed enemies.",
+    pveP:"20% amplification.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Tag Team",         type:"Chest Talent", req:"",
+    pveN:"The last enemy you damaged with a skill is marked. Dealing weapon damage to that enemy consumes the mark to reduce active cooldowns by 6s. Cooldown: 4s.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Tamper Proof",     type:"Chest Talent", req:"",
+    pveN:"Enemies that walk within 3m of your hive, turret, or remote pulse are shocked. Arm time: 2s. Cooldown per skill: 10s.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Trauma",           type:"Chest Talent", req:"",
+    pveN:"Applies blind to an enemy hit in the head. Cooldown: 30s. Applies bleed to an enemy hit in the chest. Cooldown: 30s.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Unbreakable",      type:"Chest Talent", req:"",
+    pveN:"When your armor is depleted, repair 95% of your armor. Cooldown: 60s.", pveP:"",
+    pvp:"Armor repair on depletion reduced to 35%. Cooldown unchanged at 60s.", change:"nerf" },
+  { name:"Vanguard",         type:"Chest Talent", req:"",
+    pveN:"Deploying a shield makes it invulnerable for 5s and grants 45% of your armor as bonus armor to all other allies for 20s. Cooldown: 25s.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Combined Arms",    type:"Chest Talent", req:"",
+    pveN:"Shooting an enemy increases total skill damage by 25% for 3s.",
+    pveP:"+30% skill damage.",
+    pvp:"Reduced to 16% (℗ 22%) skill damage for 3s.", change:"nerf" },
+  { name:"Shock and Awe",    type:"Chest Talent", req:"",
+    pveN:"Applying a status effect to an enemy increases total skill damage and repair by 20% for 20s.",
+    pveP:"+27% for 27s.",
+    pvp:"Reduced to 14% for 18s (℗ 24s).", change:"nerf" },
+
+  // BACKPACK TALENTS
+  { name:"Adrenaline Rush",  type:"Backpack Talent", req:"",
+    pveN:"Whenever within 10m of an enemy, gain 20% bonus armor for 5s. Stacks up to 3 times. Cooldown: 5s.",
+    pveP:"23% bonus armor.",
+    pvp:"Bonus armor per stack reduced to 12% (℗ 15%).", change:"nerf" },
+  { name:"Bloodsucker",      type:"Backpack Talent", req:"",
+    pveN:"Killing an enemy adds and refreshes a stack of +10% bonus armor for 10s. Max stack is 10.",
+    pveP:"+12% bonus armor per stack.",
+    pvp:"Bonus armor per stack reduced to +6% (℗ +8%).", change:"nerf" },
+  { name:"Calculated",       type:"Backpack Talent", req:"",
+    pveN:"Kills from cover reduce skill cooldowns by 10%.",
+    pveP:"15% reduction.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Clutch",           type:"Backpack Talent", req:"",
+    pveN:"If below 15% armor, critical hits repair 2.5% missing armor. Kills allow repair up to 100% armor for 4-10s based on Weapon core attributes.",
+    pveP:"Threshold: below 20% armor.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Combined Arms",    type:"Backpack Talent", req:"",
+    pveN:"Shooting an enemy increases total skill damage by 25% for 3s.",
+    pveP:"+30% skill damage.",
+    pvp:"Reduced to 16% (℗ 22%) skill damage for 3s.", change:"nerf" },
+  { name:"Companion",        type:"Backpack Talent", req:"",
+    pveN:"While within 5m of an ally or skill, total weapon damage is increased by 15%.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Composure",        type:"Backpack Talent", req:"",
+    pveN:"While in cover, increases total weapon damage by 15%.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Concussion",       type:"Backpack Talent", req:"",
+    pveN:"Headshots increase total weapon damage by 10% for 1.5s (5s with marksman rifles). Headshot kills increase total weapon damage by 15% for 10s.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Creeping Death",   type:"Backpack Talent", req:"",
+    pveN:"When you apply a status effect, it is also applied to all enemies within 8m of your target. Cooldown: 15s.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Energize",         type:"Backpack Talent", req:"",
+    pveN:"Using an armor kit grants +1 skill tier for 15s. If already at tier 6, grants overcharge. Cooldown: 60s.", pveP:"",
+    pvp:"Overcharge has no functionality in PvP environments.", change:"nerf" },
+  { name:"Leadership",       type:"Backpack Talent", req:"",
+    pveN:"Performing a cover-to-cover grants 15% of your armor as bonus armor to you and all allies for 10s. Doubled if you end within 10m of an enemy. Cooldown: 10s.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Opportunistic",    type:"Backpack Talent", req:"Shotgun or MR drawn",
+    pveN:"Enemies hit with shotguns and marksman rifles amplifies the damage they take by 10% from all sources for 5s.",
+    pveP:"15% amplification.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Overclock",        type:"Backpack Talent", req:"",
+    pveN:"Allies within 7m of your deployed skills gain +25% reload speed and reduce their active cooldowns by 0.2s per second.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Protector",        type:"Backpack Talent", req:"",
+    pveN:"When your shield is damaged, you gain +5% bonus armor and all other allies gain 15% of your armor as bonus armor for 3s. Cooldown: 3s.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Safeguard",        type:"Backpack Talent", req:"",
+    pveN:"While at full armor, increases total skill repair by 100%.", pveP:"",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Shock and Awe",    type:"Backpack Talent", req:"",
+    pveN:"Applying a status effect to an enemy increases total skill damage and repair by 20% for 20s.",
+    pveP:"+27% for 27s.",
+    pvp:"Reduced to 14% for 18s (℗ 24s).", change:"nerf" },
+  { name:"Tech Support",     type:"Backpack Talent", req:"",
+    pveN:"Skill kills increase total skill damage by 25% for 20s.",
+    pveP:"25% for 27s.",
+    pvp:"No changes listed", change:"nochange" },
+  { name:"Unstoppable Force",type:"Backpack Talent", req:"",
+    pveN:"Killing an enemy increases total weapon damage by 5% for 15s. Stacks up to 5 times.",
+    pveP:"+7% per stack.",
+    pvp:"Per-stack bonus reduced to 3% (℗ 4%).", change:"nerf" },
+  { name:"Versatile",        type:"Backpack Talent", req:"",
+    pveN:"Amplifies total weapon damage for 10s when swapping between different primary/secondary weapon types: 35% within 15m (Shotguns/SMGs), 35% beyond 25m (Rifles/MRs), 10% 15-25m (LMGs/ARs). Max once per 5s per weapon type.", pveP:"",
+    pvp:"Buff duration reduced from 10s to 6s.", change:"nerf" },
+  { name:"Vigilance",        type:"Backpack Talent", req:"",
+    pveN:"Increases total weapon damage by 25%. Taking damage disables this buff for 4s.",
+    pveP:"Disabled for only 3s.",
+    pvp:"Damage bonus reduced to 18%. Disable durations preserved.", change:"nerf" },
+  { name:"Wicked",           type:"Backpack Talent", req:"",
+    pveN:"Applying a status effect increases total weapon damage by 18% for 20s.", pveP:"",
+    pvp:"Damage bonus reduced to 12% for 20s.", change:"nerf" },
+];
+
+// ── RENDER TABLE ─────────────────────────────────────────────
+function getTypeClass(type) {
+  if (type === "Weapon Talent")   return "type-weapon";
+  if (type === "Chest Talent")    return "type-chest";
+  if (type === "Backpack Talent") return "type-back";
+  return "";
+}
+
+function getChangeLabel(change) {
+  if (change === "nerf")     return '<span class="change-badge badge-nerf">▼ NERF</span>';
+  if (change === "buff")     return '<span class="change-badge badge-buff">▲ BUFF</span>';
+  return '<span class="change-badge badge-neutral">◆ NO CHANGE</span>';
+}
+
+function getPvPClass(change) {
+  if (change === "nerf") return "pvp-nerf";
+  if (change === "buff") return "pvp-buff";
+  return "pvp-nochange";
+}
+
+function renderTable(data) {
+  const tbody = document.getElementById("tableBody");
+  tbody.innerHTML = "";
+  data.forEach((t, i) => {
+    const row = document.createElement("tr");
+    row.dataset.type = t.type;
+    row.dataset.change = t.change;
+    row.dataset.search = (t.name + " " + t.type + " " + t.pveN + " " + t.pvp).toLowerCase();
+
+    const perfectHtml = t.pveP
+      ? `<div class="pve-perfect">${t.pveP}</div>` : "";
+
+    const reqHtml = t.req
+      ? `<div class="req-tag">▸ ${t.req}</div>` : "";
+
+    const typeShort = t.type.replace(" Talent", "").toUpperCase();
+
+    row.innerHTML = `
+      <td>
+        <div class="talent-name">${t.name}</div>
+        <span class="talent-type ${getTypeClass(t.type)}">${typeShort}</span>
+      </td>
+      <td>
+        <span class="talent-type ${getTypeClass(t.type)}" style="display:block;margin-bottom:6px">${typeShort}</span>
+        ${reqHtml}
+      </td>
+      <td>
+        <span class="pve-normal">${t.pveN}</span>
+        ${perfectHtml}
+      </td>
+      <td class="pvp-cell">
+        ${getChangeLabel(t.change)}
+        <div class="${getPvPClass(t.change)}" style="margin-top:4px">${t.pvp}</div>
+      </td>
+    `;
+    tbody.appendChild(row);
+  });
+}
+
+renderTable(talents);
+
+// ── FILTER LOGIC ─────────────────────────────────────────────
+function filterTable() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const typeF  = document.getElementById("typeFilter").value;
+  const changeF = document.getElementById("changeFilter").value;
+  const activeTab = document.querySelector(".tab.active").textContent.toLowerCase();
+
+  document.querySelectorAll("#tableBody tr").forEach(row => {
+    const matchSearch = !search || row.dataset.search.includes(search);
+    const matchType   = !typeF  || row.dataset.type === typeF;
+    const matchChange = !changeF || row.dataset.change === changeF;
+
+    let matchTab = true;
+    if (activeTab === "weapon")   matchTab = row.dataset.type === "Weapon Talent";
+    if (activeTab === "chest")    matchTab = row.dataset.type === "Chest Talent";
+    if (activeTab === "backpack") matchTab = row.dataset.type === "Backpack Talent";
+
+    row.classList.toggle("hidden", !(matchSearch && matchType && matchChange && matchTab));
+  });
+}
+
+function showTab(tab, btn) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  filterTable();
+}
+</script>
+</body>
+</html>
